@@ -9,6 +9,7 @@ package carproject.Model;
  * @author maxsh
  */
 public class CarMaker {
+    private int id;
     private int year;
     private String name;
     private double price;
