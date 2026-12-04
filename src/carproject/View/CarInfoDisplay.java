@@ -184,6 +184,26 @@ public class CarInfoDisplay extends JFrame{
         btnClear.addActionListener(listener); 
     }
     
+    //ACTION LISTNER FOR TABLE
+    public void addTableSelectionListener(javax.swing.event.ListSelectionListener listener) {
+        carTable.getSelectionModel().addListSelectionListener(listener);
+    }
+
+    //Returns the value at the given row and column index
+    public Object getValueAtRow(int row, int column) {
+        return tableModel.getValueAt(row, column);
+    }
+
+    //Populates the input fields
+    public void setFormFields(String year, String name, String price, String condition, String mileage, String quantity) {
+        txtYear.setText(year);
+        txtName.setText(name);
+        txtPrice.setText(price);
+        cmbCondition.setSelectedItem(condition);
+        txtMileage.setText(mileage);
+        txtQuantity.setText(quantity);
+    }
+    
     // LEMON DEALERSHIP COLOR PALETTE
     private static final Color PANEL_BG = new Color(255, 248, 196);      // Soft lemon background
     private static final Color ACCENT_GOLD = new Color(245, 200, 35);   // Rich lemon/gold highlight
