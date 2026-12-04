@@ -17,6 +17,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import java.awt.Color;
+import java.awt.Dimension;
 
 /**
  *
@@ -34,7 +36,7 @@ public class CarInfoDisplay extends JFrame{
     private final JTextField txtMileage = new JTextField(15);
     private final JTextField txtQuantity = new JTextField(15);
 
-    // STATUS MESSAGE BOX ("Name of car has been added to the parking lot")
+    // STATUS MESSAGE BOX
     private final JTextField txtStatus = new JTextField(20);
 
     // CRUD ACTION BUTTONS
@@ -47,7 +49,6 @@ public class CarInfoDisplay extends JFrame{
     private final CarTableModel tableModel = new CarTableModel();
     private final JTable carTable = new JTable(tableModel);
     
-    //Sets up the JFrame layout, input form, buttons, and inventory table.
     public CarInfoDisplay() {
         setTitle("Lemon Dealership *CERTIFIED LEMONS*");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -57,7 +58,7 @@ public class CarInfoDisplay extends JFrame{
         JPanel leftPanel = new JPanel(new BorderLayout(10, 10));
         leftPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Grid of 7 rows (6 car fields + 1 status message field), 2 columns (Label + Input)
+        // Grid
         JPanel formPanel = new JPanel(new GridLayout(7, 2, 8, 8));
         formPanel.add(new JLabel("Year:"));
         formPanel.add(txtYear);
@@ -72,11 +73,11 @@ public class CarInfoDisplay extends JFrame{
         formPanel.add(new JLabel("Quantity:"));
         formPanel.add(txtQuantity);
 
-        txtStatus.setEditable(false); // Read-only status readout
+        txtStatus.setEditable(false); // Read-only
         formPanel.add(new JLabel("Status Message:"));
         formPanel.add(txtStatus);
 
-        // BUTTON PANEL: Bottom of the left side
+        // BUTTON PANEL: Bottom left side
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 5));
         buttonPanel.add(btnCreate);
         buttonPanel.add(btnUpdate);
@@ -95,9 +96,35 @@ public class CarInfoDisplay extends JFrame{
 
         pack();
         setLocationRelativeTo(null); // Centers window on screen
+        
+        // APPLYING LEMON COLORS
+        leftPanel.setOpaque(true);
+        leftPanel.setBackground(PANEL_BG);
+        formPanel.setOpaque(true);
+        formPanel.setBackground(PANEL_BG);
+        buttonPanel.setOpaque(true);
+        buttonPanel.setBackground(PANEL_BG);
+
+        // STYLE STATUS BOX AND BUTTONS
+        txtStatus.setBackground(new Color(255, 253, 230));
+        txtStatus.setForeground(TEXT_DARK);
+
+        JButton[] buttons = {btnCreate, btnUpdate, btnDelete, btnClear};
+        for (JButton btn : buttons) {
+            btn.setBackground(ACCENT_GOLD);
+            btn.setForeground(TEXT_DARK);
+            btn.setContentAreaFilled(false);
+            btn.setOpaque(true);
+        }
+
+        // STYLE TABLE HEADER AND GIVE TABLE ROOM ON THE RIGHT
+        carTable.getTableHeader().setBackground(TABLE_HEADER_BG);
+        carTable.getTableHeader().setForeground(Color.WHITE);
+        carTable.setRowHeight(24);
+        tableScrollPane.setPreferredSize(new Dimension(520, 320));
     }
     
-    // GETTERS FOR CONTROLLER TO READ USER INPUTS
+    // GETTERS
     public String getYearText() { 
         return txtYear.getText().trim(); 
     }
@@ -117,22 +144,22 @@ public class CarInfoDisplay extends JFrame{
         return txtQuantity.getText().trim(); 
     }
 
-    //Returns the currently selected row index in the JTable (-1 if none selected).
+    //Returns the row
     public int getSelectedRowIndex() { 
         return carTable.getSelectedRow(); 
     }
 
-    //Updates the read-only status text field on the left panel.
+    //Updates the text in status message
     public void setStatusMessage(String message) { 
         txtStatus.setText(message); 
     }
 
-    //Refreshes the JTable with updated rows from the database.
+    //Updates the table
     public void updateTableRows(List<Object[]> rows) {
         tableModel.setRows(rows); 
     }
-
-    /** Resets all input fields back to blank/default. */
+    
+    //Resets all input fields
     public void clearFields() {
         txtYear.setText("");
         txtName.setText("");
@@ -143,7 +170,7 @@ public class CarInfoDisplay extends JFrame{
         carTable.clearSelection();
     }
 
-    // LISTENER HOOKS SO CONTROLLER CAN HANDLE BUTTON CLICKS
+    //ACTION LISTENERS
     public void addCreateListener(ActionListener listener) {
         btnCreate.addActionListener(listener); 
     }
@@ -156,4 +183,10 @@ public class CarInfoDisplay extends JFrame{
     public void addClearListener(ActionListener listener) { 
         btnClear.addActionListener(listener); 
     }
+    
+    // LEMON DEALERSHIP COLOR PALETTE
+    private static final Color PANEL_BG = new Color(255, 248, 196);      // Soft lemon background
+    private static final Color ACCENT_GOLD = new Color(245, 200, 35);   // Rich lemon/gold highlight
+    private static final Color TEXT_DARK = new Color(35, 35, 35);       // Dark charcoal text
+    private static final Color TABLE_HEADER_BG = new Color(45, 42, 30); // Dark header to match coffee example
 }
