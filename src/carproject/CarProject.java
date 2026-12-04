@@ -16,6 +16,8 @@ public class CarProject {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        
+        //Testing View
         SwingUtilities.invokeLater(() -> {
             CarInfoDisplay view = new CarInfoDisplay();
             view.setVisible(true);
