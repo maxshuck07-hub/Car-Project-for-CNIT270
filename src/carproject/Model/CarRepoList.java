@@ -129,7 +129,7 @@ public class CarRepoList implements CarReposotory{
     }
     
     @Override
-    public void deleteByID(int id){
+    public void deleteById(int id){
         String sql = "DELETE FROM cars WHERE id = ?";
         try (Connection conn = DBConnectionFactory.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
