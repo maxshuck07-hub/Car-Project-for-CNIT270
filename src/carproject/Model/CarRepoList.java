@@ -12,13 +12,15 @@ import java.util.ArrayList;
  * @author maxsh
  */
 public class CarRepoList implements CarReposotory{
-    private final ArrayList<CarMaker> carList = new ArrayList<>();
+    private final ArrayList<CarMaker> carList = new ArrayList<>(); //a list of CarMaker objects
     
+    //this is the contructor for CarRepoList and it calls the meathods that handle instrcutions 
     public CarRepoList(){
         createTableIfNotExists();
         loadFromDatabase();
     }
     
+    //creates the db / table if it doesnt exist and if it doesnt then it makes it
     private void createTableIfNotExists() {
         String sql = """
             CREATE TABLE IF NOT EXISTS cars (
@@ -32,6 +34,7 @@ public class CarRepoList implements CarReposotory{
             );
             """;
 
+        //trys to connect to the database with the DB Connection Factory if its already made it skips this step
         try (Connection conn = DBConnectionFactory.getConnection();
              Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
@@ -40,11 +43,13 @@ public class CarRepoList implements CarReposotory{
         }
     }
     
-    
+    //loads all areas in database
     private void loadFromDatabase(){
+        //clears the ArrayList to make sure it doesnt have anything in it yet when you create a repo list
         carList.clear();
         String sql = "SELECT * FROM cars";
         
+        //this connects to the DB
         try(Connection conn = DBConnectionFactory.getConnection();
             Statement stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(sql)){
@@ -59,19 +64,19 @@ public class CarRepoList implements CarReposotory{
                     rs.getInt("mileage"),
                     rs.getInt("quantity")
                 );
-                carList.add(car);
+                carList.add(car); //adds what it gets from rs to the carList array
             }
-        } catch (SQLException e) {
+        } catch (SQLException e) { //catches any SQL errors then prints the error
             e.printStackTrace();
         }
     }
     
     @Override
-    public ArrayList<CarMaker> findAll(){
+    public ArrayList<CarMaker> findAll(){ //returns the copy of the arraylist to what calls it to show the arraylist
         return new ArrayList<>(carList);
     }
-    @Override
-    public CarMaker findById(int id){
+    @Override 
+    public CarMaker findById(int id){ //iterates through carList to look for the CarMaker object and gets the id to see if it matches with the one called
         for(CarMaker car : carList){
             if(car.getId() == id){
                 return car;
@@ -130,15 +135,15 @@ public class CarRepoList implements CarReposotory{
     
     @Override
     public void deleteById(int id){
-        String sql = "DELETE FROM cars WHERE id = ?";
+        String sql = "DELETE FROM cars WHERE id = ?"; //loads the sql query thing
         try (Connection conn = DBConnectionFactory.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {//connects to the db then prpares a statement which is sql
 
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
-            carList.removeIf(car -> car.getId() == id);
+            carList.removeIf(car -> car.getId() == id); //removes the car after getting the ID and seeing if it equals the id that it pulled
         } catch (SQLException e) {
-            e.printStackTrace();
+            e.printStackTrace(); //if it fails shoots the error here
         }
     }
 }
