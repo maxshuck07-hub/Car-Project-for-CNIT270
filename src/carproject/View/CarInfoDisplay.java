@@ -19,6 +19,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import java.awt.Color;
 import java.awt.Dimension;
+import javax.swing.ImageIcon;
 
 /**
  *
@@ -28,6 +29,9 @@ import java.awt.Dimension;
  * 
  */
 public class CarInfoDisplay extends JFrame{
+    // DEFINING IMAGE
+    ImageIcon picture = new ImageIcon("istockphoto-824599290-612x612.jpg");
+
     // INPUT FIELDS (LEFT SIDE)
     private final JTextField txtYear = new JTextField(15);
     private final JTextField txtName = new JTextField(15);
@@ -35,7 +39,10 @@ public class CarInfoDisplay extends JFrame{
     private final JComboBox<String> cmbCondition = new JComboBox<>(new String[]{"New", "Used", "Damaged"});
     private final JTextField txtMileage = new JTextField(15);
     private final JTextField txtQuantity = new JTextField(15);
-
+    
+    // adding the image to the display
+    JLabel lemonPic = new JLabel(picture);
+ 
     // STATUS MESSAGE BOX
     private final JTextField txtStatus = new JTextField(20);
 
@@ -76,7 +83,7 @@ public class CarInfoDisplay extends JFrame{
         txtStatus.setEditable(false); // Read-only
         formPanel.add(new JLabel("Status Message:"));
         formPanel.add(txtStatus);
-
+        
         // BUTTON PANEL: Bottom left side
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 5));
         buttonPanel.add(btnCreate);
