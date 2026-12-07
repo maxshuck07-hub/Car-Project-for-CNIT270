@@ -76,7 +76,7 @@ public class CarController {
             int mileage = Integer.parseInt(mileageStr);
             int quantity = Integer.parseInt(qtyStr);
 
-            if (year < 1886 || year > 2100) {
+            if (year < 1885 || year > 2100) {
                 JOptionPane.showMessageDialog(view, "Please enter a valid vehicle year.", "Invalid Year", JOptionPane.WARNING_MESSAGE);
                 return null;
             }
